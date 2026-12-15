@@ -2,7 +2,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-/// Manages game sound effects and haptics without leaking AudioPlayer instances.
+/// Manages game sound effects and haptics lazily without leaking players.
 class AudioService {
   AudioService._();
   static final AudioService instance = AudioService._();
@@ -10,15 +10,20 @@ class AudioService {
   bool soundEnabled = true;
   bool hapticsEnabled = true;
 
-  // Small fixed pool of reusable players to prevent memory leaks.
-  final List<AudioPlayer> _pool = List.generate(4, (_) => AudioPlayer());
+  // Lazily initialized pool so no native audio channels open before runApp().
+  List<AudioPlayer>? _pool;
   int _nextIndex = 0;
+
+  List<AudioPlayer> _ensurePool() {
+    return _pool ??= List.generate(4, (_) => AudioPlayer());
+  }
 
   Future<void> _play(String assetFile) async {
     if (!soundEnabled) return;
     try {
-      final player = _pool[_nextIndex];
-      _nextIndex = (_nextIndex + 1) % _pool.length;
+      final pool = _ensurePool();
+      final player = pool[_nextIndex];
+      _nextIndex = (_nextIndex + 1) % pool.length;
       await player.stop();
       await player.play(AssetSource(assetFile));
     } catch (e) {
@@ -58,8 +63,11 @@ class AudioService {
   }
 
   Future<void> dispose() async {
-    for (final player in _pool) {
+    final pool = _pool;
+    if (pool == null) return;
+    for (final player in pool) {
       await player.dispose();
     }
+    _pool = null;
   }
 }

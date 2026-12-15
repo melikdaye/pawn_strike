@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static const Color bgDeep = Color(0xFF0B1120);
@@ -31,7 +30,6 @@ class AppTheme {
         error: crimson,
       ),
       textTheme: base.textTheme.apply(
-        fontFamily: GoogleFonts.plusJakartaSans().fontFamily,
         bodyColor: Colors.white,
         displayColor: Colors.white,
       ),
@@ -46,10 +44,11 @@ class AppTheme {
   }
 
   static TextStyle displayTitle({double size = 36, Color color = gold}) {
-    return GoogleFonts.cinzel(
+    return TextStyle(
+      fontFamily: 'serif',
       fontSize: size,
-      fontWeight: FontWeight.w800,
-      letterSpacing: 1.6,
+      fontWeight: FontWeight.w900,
+      letterSpacing: 1.8,
       color: color,
     );
   }
