@@ -1,16 +1,23 @@
-# pawn_strike
+# Pawn Strike v2.0
 
-game
+A tactical chess-inspired hidden-king puzzle game built with Flutter.
 
-## Getting Started
+## What's New in v2.0
+- **Google Play Policy & Target API 36 Compliance**: Upgraded to Flutter 3.50 / Dart 3, Android Gradle Plugin 9.3.1, Gradle 9.5, Kotlin 2.4, `compileSdk = 36`, `targetSdk = 36`, `minSdk = 24`, and `com.mad.pawnstrike` namespace.
+- **AdMob 9.x + UMP Consent (GDPR/EEA)**: Integrated Google User Messaging Platform (UMP) consent flow, in-app Privacy Options in Settings, interstitial cooldowns, and voluntary rewarded ads (Second Chance / Bonus Moves).
+- **Fixed Chess Movement & Endless Progression**: True Rook/Queen/Knight rules, valid move highlights, proximity heat radar on every stepped square, combo move bonuses, and endless Master Rank scaling.
+- **Daily Challenge Mode**: Deterministic daily board with streak tracking.
+- **Bilingual UI (TR / EN)**: Automatic device locale detection with manual language switching in Settings.
+- **Responsive Portrait & Landscape Layout**: Modern Royal Dark Chess UI designed for phones and tablets.
 
-This project is a starting point for a Flutter application.
+## Privacy Policy (GitHub Pages)
+Enable GitHub Pages from the `/docs` folder on your default branch to serve the Privacy Policy at:
+`https://melikdaye.github.io/pawn_strike/privacy-policy.html`
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://flutter.dev/docs/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://flutter.dev/docs/cookbook)
-
-For help getting started with Flutter, view our
-[online documentation](https://flutter.dev/docs), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Release Build (Android App Bundle)
+1. Place your upload keystore and `android/key.properties` locally (do not commit them).
+2. Run:
+   ```bash
+   flutter build appbundle --release
+   ```
+3. Upload `build/app/outputs/bundle/release/app-release.aab` to Google Play Console.
